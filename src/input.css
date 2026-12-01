@@ -192,6 +192,11 @@
 }
 .icon-media .card-img { transition: transform 0.9s var(--ease-out); }
 
+/* ---------- Cinta de fotos de Bogotá ---------- */
+.city-track { animation-duration: 55s; }
+.city-card img { transition: transform 0.9s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .city-card:hover img { transform: scale(1.06); } }
+
 /* ---------- Tarjeta de mapa ---------- */
 .static-grid { opacity: 1; animation: none; -webkit-mask-image: none; mask-image: none; }
 .map-card { transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), opacity 0.8s var(--ease-out); }
