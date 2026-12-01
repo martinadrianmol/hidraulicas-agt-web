@@ -2,8 +2,10 @@
   "name": "hidraulicas-agt-web",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify && python3 scripts/cache-bust.py",
     "dev": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch"
   },
-  "devDependencies": { "tailwindcss": "^3.4.17" }
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
 }

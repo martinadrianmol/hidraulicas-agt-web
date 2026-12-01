@@ -60,7 +60,8 @@ Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
 
 ```
 npm install
-npm run build     # o: npm run dev  (recompila al guardar)
+npm run build     # compila el CSS y actualiza la versión de CSS/JS (evita caché vieja)
+# Si solo cambia assets/js/main.js: python3 scripts/cache-bust.py
 ```
 
 ## Pendientes antes de producción
