@@ -2,6 +2,17 @@
 
 Sitio estático de una sola página (HTML5 + Tailwind CSS + JavaScript puro). El CSS ya viene compilado: funciona sin instalar nada.
 
+## Áreas de servicio (14 servicios)
+
+| Área | Servicios | Enlace directo |
+|---|---|---|
+| Obras hidráulicas y civiles | Tubería a gran profundidad, operación de acueducto y alcantarillado, limpieza con vactor, recuperación de espacio público, asfaltos, movimiento de material | `#obras` |
+| Espacio público | Diseño de andenes, licencias de intervención del espacio público | `#espacio` |
+| Ingeniería de tránsito | Estudios de tránsito y EADU, modelos de tránsito, señalización vial, PMT | `#transito` |
+| Gestión ambiental en obra | Planes de RCD, seguimiento y cierre del PIN ambiental | `#ambiental` |
+
+Los enlaces directos abren la pestaña correspondiente (p. ej. `.../#transito`). El portafolio en PDF se descarga desde `assets/Hidraulicas_AGT_Portafolio_Servicios.pdf`.
+
 ## Estructura
 
 ```

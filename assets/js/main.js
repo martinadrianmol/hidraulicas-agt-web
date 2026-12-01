@@ -173,6 +173,63 @@
   initIndicator();
   window.addEventListener('resize', initIndicator);
 
+  // ---------- Pestañas de áreas de servicio ----------
+  const svcTabs = $$('.svc-tab');
+  const svcIndicator = $('#svc-indicator');
+  const placeSvcIndicator = (tab) => {
+    if (!tab) return;
+    svcIndicator.style.width = `${tab.offsetWidth}px`;
+    svcIndicator.style.transform = `translateX(${tab.offsetLeft}px)`;
+  };
+  const showArea = (tab, { focus = false, scroll = false } = {}) => {
+    svcTabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = $(`#${t.getAttribute('aria-controls')}`);
+      const wasHidden = panel.hidden;
+      panel.hidden = !on;
+      if (on && wasHidden && !reduceMotion) {
+        $$('.service-card', panel).forEach((card, i) => card.animate(
+          [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 420, delay: i * 60, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' }
+        ));
+      }
+    });
+    placeSvcIndicator(tab);
+    const strip = tab.closest('.overflow-x-auto');
+    if (strip) strip.scrollTo({ left: Math.max(0, tab.offsetLeft - 24), behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (focus) tab.focus();
+    if (scroll) $('#servicios').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+  svcTabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => showArea(tab));
+    tab.addEventListener('keydown', (e) => {
+      const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!dir) return;
+      e.preventDefault();
+      showArea(svcTabs[(i + dir + svcTabs.length) % svcTabs.length], { focus: true });
+    });
+  });
+  // Enlaces directos a un área: #obras, #espacio, #transito, #ambiental
+  const openFromHash = () => {
+    const tab = svcTabs.find((t) => `#${t.dataset.area}` === location.hash);
+    if (tab) showArea(tab, { scroll: true });
+  };
+  $$('a[data-area-link]').forEach((a) => a.addEventListener('click', (e) => {
+    const tab = svcTabs.find((t) => t.dataset.area === a.dataset.areaLink);
+    if (!tab) return;
+    e.preventDefault();
+    showArea(tab, { scroll: true });
+  }));
+  window.addEventListener('hashchange', openFromHash);
+  svcTabs.forEach((t) => { t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1; });
+  const initSvc = () => placeSvcIndicator($('.svc-tab[aria-selected="true"]'));
+  document.fonts?.ready.then(initSvc);
+  initSvc();
+  window.addEventListener('resize', initSvc);
+  openFromHash();
+
   // ---------- Efectos de puntero (solo mouse) ----------
   if (finePointer && !reduceMotion) {
     // Foco de luz que sigue al cursor en las tarjetas de servicio
@@ -214,7 +271,7 @@
 
   const validate = () => {
     let valid = true;
-    $$('input, textarea', form).forEach((field) => {
+    $$('input, textarea, select', form).forEach((field) => {
       const err = field.type === 'checkbox'
         ? $(`[data-for="${field.name}"]`, form)
         : $('.field-error', field.parentElement);
@@ -243,7 +300,7 @@
     if (!FORM_ENDPOINT) {
       const text = encodeURIComponent(
         `Hola Hidráulicas AGT, quiero solicitar una cotización.\n\n` +
-        `*Nombre:* ${data.nombre}\n*Correo:* ${data.email}\n*Teléfono:* ${data.telefono}\n*Mensaje:* ${data.mensaje}`
+        `*Nombre:* ${data.nombre}\n*Correo:* ${data.email}\n*Teléfono:* ${data.telefono}\n*Servicio:* ${data.servicio}\n*Proyecto:* ${data.mensaje}`
       );
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener');
       showStatus('Abrimos WhatsApp con su solicitud lista para enviar.', true);

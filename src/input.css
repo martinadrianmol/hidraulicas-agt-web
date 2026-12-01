@@ -169,6 +169,29 @@
 .pipe-step { transition: opacity 0.5s var(--ease-out); opacity: 0.45; }
 .pipe-step.on { opacity: 1; }
 
+/* Selector del formulario */
+.select-arrow { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2356658a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; }
+.select-arrow:invalid { color: #a3adc4; }
+.select-arrow option, .select-arrow optgroup { color: #15213f; }
+
+/* Chips de áreas en el hero */
+.area-chip { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .area-chip:hover { background: rgba(132,189,255,.18); border-color: rgba(132,189,255,.5); color: #fff; transform: translateY(-2px); }
+}
+
+/* ---------- Pestañas de áreas de servicio ---------- */
+#svc-indicator { transition: transform 0.35s var(--ease-out), width 0.35s var(--ease-out); }
+.svc-tab { color: #56658a; transition: color 0.2s ease; }
+.svc-tab .svc-count { background: #e6e9f1; color: #56658a; transition: background-color 0.2s ease, color 0.2s ease; }
+.svc-tab[aria-selected='true'] { color: #fff; }
+.svc-tab[aria-selected='true'] .svc-count { background: rgba(132,189,255,.22); color: #d9ebff; }
+.svc-tab:focus-visible { outline: 2px solid #2b7de9; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .svc-tab[aria-selected='false']:hover { color: #15213f; }
+}
+.icon-media .card-img { transition: transform 0.9s var(--ease-out); }
+
 /* ---------- Tarjeta de mapa ---------- */
 .static-grid { opacity: 1; animation: none; -webkit-mask-image: none; mask-image: none; }
 .map-card { transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), opacity 0.8s var(--ease-out); }
