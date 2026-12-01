@@ -1,8 +1,9 @@
 /* Hidráulicas AGT — interacciones y animaciones del sitio */
 (() => {
   // ===== CONFIGURACIÓN DE PRODUCCIÓN =====
-  // Endpoint del formulario (p. ej. https://formspree.io/f/XXXXXXX). Vacío = envío por WhatsApp.
-  const FORM_ENDPOINT = '';
+  // Endpoint del formulario (Formspree). Las solicitudes llegan a hidraulicasagtsas@gmail.com.
+  // Panel: https://formspree.io/forms  ·  Vacío = envío por WhatsApp.
+  const FORM_ENDPOINT = 'https://formspree.io/f/xdegqorz';
   const WHATSAPP_NUMBER = '573103331124';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -271,7 +272,7 @@
 
   const validate = () => {
     let valid = true;
-    $$('input, textarea, select', form).forEach((field) => {
+    $$('input:not([name="_gotcha"]), textarea, select', form).forEach((field) => {
       const err = field.type === 'checkbox'
         ? $(`[data-for="${field.name}"]`, form)
         : $('.field-error', field.parentElement);
@@ -314,13 +315,24 @@
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          _subject: `Nueva solicitud web — ${data.servicio} — ${data.nombre}`,
+          _replyto: data.email,
+        }),
       });
       if (!res.ok) throw new Error();
-      showStatus('¡Gracias! Recibimos su solicitud y le contactaremos pronto.', true);
+      showStatus('¡Gracias! Recibimos su solicitud y le responderemos pronto. ¿Es urgente?', true);
+      const wa = document.createElement('a');
+      wa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hola Hidráulicas AGT, acabo de enviar una solicitud desde la web (${data.servicio}). Soy ${data.nombre}.`)}`;
+      wa.target = '_blank';
+      wa.rel = 'noopener';
+      wa.className = 'ml-1 font-semibold underline';
+      wa.textContent = 'Escríbanos por WhatsApp';
+      $('.status-text', status).append(' ', wa);
       form.reset();
     } catch {
-      showStatus('No pudimos enviar el formulario. Intente de nuevo o escríbanos por WhatsApp.', false);
+      showStatus('No pudimos enviar el formulario. Intente de nuevo o escríbanos por WhatsApp al 310 333 11 24.', false);
     } finally {
       btn.disabled = false;
       $('.btn-label', btn).textContent = 'Enviar solicitud';

@@ -73,7 +73,7 @@ Busque los comentarios en mayúsculas dentro de `index.html` (`IMAGEN`, `CLIENTE
 | Logo | Si existe en vector (SVG/AI), reemplazar los PNG de `assets/img/` |
 | Logos de clientes | Reemplazar nombres por logos, con autorización |
 | Testimonios | No hay en la documentación; añadir solo reales y autorizados |
-| Formulario | `assets/js/main.js` → `FORM_ENDPOINT` (p. ej. Formspree). Sin endpoint, envía por WhatsApp |
+| Formulario | Conectado a Formspree (`https://formspree.io/f/xdegqorz`); las solicitudes llegan a hidraulicasagtsas@gmail.com. Ver y exportar en https://formspree.io/forms |
 | Redes sociales | Reemplazar `href="#"` en el footer |
 | Política de datos | Publicar política (Ley 1581 de 2012) y enlazarla |
 | Dominio / Open Graph | Reemplazar `TU-DOMINIO.com` en el `<head>` |
